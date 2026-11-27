@@ -4,7 +4,7 @@ Automated system for processing complete fiscal years of federal agency budget e
 
 ## Where the pages live
 
-- **Interactive site** (year buttons): https://apportionment.abigailhaddad.com, deployed from the `prod` branch by `test-and-deploy.yml`.
+- **Interactive site** (year buttons): https://apportionment.abigailhaddad.com, on Cloudflare Pages. `test-and-deploy.yml` builds the approved-years site, pushes it to the `prod` branch, and deploys it.
 - **Analysis page** (the Quarto page in `docs/`, rendered from `index.qmd`): https://apportionment-analysis.pages.dev, on Cloudflare Pages. `deploy-analysis.yml` publishes `docs/` there whenever it changes on `main`. It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. It used to be served by GitHub Pages.
 
 To change the analysis page: edit `index.qmd`, run `quarto render index.qmd`, and commit `docs/`.

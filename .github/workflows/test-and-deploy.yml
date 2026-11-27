@@ -176,6 +176,16 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         
+    # Netlify used to publish the prod branch; Cloudflare Pages doesn't watch branches, and the push
+    # above is made with GITHUB_TOKEN, which can't trigger another workflow. So deploy here.
+    - name: Deploy to Cloudflare Pages
+      uses: cloudflare/wrangler-action@v3
+      with:
+        apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        wranglerVersion: "4.42.0"
+        command: pages deploy deployment_files/site --project-name=apportionment --branch=main
+
     - name: Create deployment summary
       run: |
         echo "# Deployment Summary" >> $GITHUB_STEP_SUMMARY
